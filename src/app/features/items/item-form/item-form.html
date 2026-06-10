@@ -1,0 +1,51 @@
+<h2>{{ isEditMode ? 'Edytuj zdjęcie' : 'Dodaj nowe zdjęcie' }}</h2>
+
+<form [formGroup]="itemForm" (ngSubmit)="onSubmit()">
+  <div>
+    <label>Tytuł:</label>
+    <input formControlName="title" />
+    <div *ngIf="itemForm.get('title')?.invalid && itemForm.get('title')?.touched">
+      <small *ngIf="itemForm.get('title')?.errors?.['required']">Tytuł jest wymagany.</small>
+      <small *ngIf="itemForm.get('title')?.errors?.['minlength']"
+        >Tytuł musi mieć co najmniej 3 znaki.</small
+      >
+    </div>
+  </div>
+
+  <div>
+    <label>Opis:</label>
+    <textarea formControlName="description"></textarea>
+    <div *ngIf="itemForm.get('description')?.invalid && itemForm.get('description')?.touched">
+      <small>Opis jest wymagany.</small>
+    </div>
+  </div>
+
+  <div>
+    <label>URL zdjęcia:</label>
+    <input formControlName="imageUrl" />
+    <div *ngIf="itemForm.get('imageUrl')?.invalid && itemForm.get('imageUrl')?.touched">
+      <small *ngIf="itemForm.get('imageUrl')?.errors?.['required']">URL jest wymagany.</small>
+      <small *ngIf="itemForm.get('imageUrl')?.errors?.['pattern']"
+        >Wprowadź poprawny URL (http:// lub https://).</small
+      >
+    </div>
+  </div>
+
+  <div>
+    <label>Rok:</label>
+    <input type="number" formControlName="year" />
+    <div *ngIf="itemForm.get('year')?.invalid && itemForm.get('year')?.touched">
+      <small *ngIf="itemForm.get('year')?.errors?.['required']">Rok jest wymagany.</small>
+      <small *ngIf="itemForm.get('year')?.errors?.['min']"
+        >Rok nie może być mniejszy niż 1900.</small
+      >
+      <small *ngIf="itemForm.get('year')?.errors?.['max']"
+        >Rok nie może być większy niż 2025.</small
+      >
+    </div>
+  </div>
+
+  <button type="submit" [disabled]="itemForm.invalid">
+    {{ isEditMode ? 'Zapisz zmiany' : 'Dodaj' }}
+  </button>
+</form>

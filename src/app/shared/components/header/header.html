@@ -1,0 +1,12 @@
+<nav class="navbar">
+  <div class="nav-links">
+    <a routerLink="/dashboard" routerLinkActive="active">Galeria</a>
+    <a routerLink="/collection" routerLinkActive="active">Zapisane</a>
+    <a routerLink="/items/new" routerLinkActive="active">Dodaj własne</a>
+  </div>
+  <div class="theme-toggle">
+    <button (click)="toggleTheme()">
+      {{ isDark ? '☀️ Jasny' : '🌙 Ciemny' }}
+    </button>
+  </div>
+</nav>

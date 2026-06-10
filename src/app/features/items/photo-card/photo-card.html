@@ -1,0 +1,19 @@
+<div class="photo-card">
+  <img [src]="photo.urls.small" [alt]="photo.alt_description" />
+  <p>Autor: {{ photo.user.name }}</p>
+
+  <div class="buttons">
+    <button (click)="likePhoto()">❤️ Polub</button>
+    <button (click)="toggleFavorite()">
+      {{ isFavorite() ? '❤️ Usuń z ulubionych' : '🤍 Dodaj do ulubionych' }}
+    </button>
+    <button (click)="toggleDetails()">
+      {{ showDetails ? 'Ukryj szczegóły' : 'Pokaż szczegóły' }}
+    </button>
+  </div>
+
+  <div *ngIf="showDetails" class="details">
+    <p><strong>ID:</strong> {{ photo.id }}</p>
+    <p><strong>Opis:</strong> {{ photo.description || photo.alt_description || 'Brak opisu' }}</p>
+  </div>
+</div>

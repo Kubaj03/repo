@@ -1,0 +1,22 @@
+<div *ngIf="loading && photos.length === 0" class="loading-indicator">Ładowanie...</div>
+<div *ngIf="errorMessage" class="error-message">{{ errorMessage }}</div>
+
+<div *ngIf="!loading && !errorMessage && photos.length === 0" class="empty-state">Brak zdjęć</div>
+
+<div class="photo-grid">
+  <div *ngFor="let photo of photos" class="photo-card" (click)="openModal(photo)">
+    <img [src]="photo.urls.small" [alt]="photo.alt_description" />
+    <div class="photo-overlay">
+      <p>{{ photo.user.name }}</p>
+    </div>
+  </div>
+</div>
+
+<div *ngIf="loading && photos.length > 0" class="loading-more">Ładowanie kolejnych...</div>
+
+<app-photo-modal
+  *ngIf="selectedPhoto"
+  [photo]="selectedPhoto"
+  (close)="closeModal()"
+  (save)="addToFavorites($event)"
+></app-photo-modal>
